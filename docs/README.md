@@ -14,3 +14,4 @@ Edit this index by hand. Add one line each time you add a file.
 | [catalog.md](./catalog.md) | Each check: ID, status, severity, parameters and rules. |
 | [translation-pack.md](./translation-pack.md) | The opt-in translation pack: contract, mapping file, exception file and checks. |
 | [ralph-looper.md](./ralph-looper.md) | How agents run a plan with the `ralph-looper` tool. |
+| [prit.md](./prit.md) | The `/prit` skill: commit check, push, PR, merge and cleanup in five scripts. |
