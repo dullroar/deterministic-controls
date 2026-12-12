@@ -1,12 +1,7 @@
-# Review decision
+# Review decision record
 
-Status: pending fresh read-only review. This record does not claim approval.
+A fresh Terra reviewer examined a read-only snapshot from base `9655c392cd9465eb4029447f1371f32ad8ed52f8` to head `83b2dd93428a5840bcac222cba2658bc49bce676`. Inputs included the repository rules, the plan, the baseline, the assertion map and the exact diff. The snapshot supplied no publication credentials.
 
-- Base: `9655c392cd9465eb4029447f1371f32ad8ed52f8`.
-- Head: pending a fixed snapshot that includes the guidance draft. The current draft starts from `f9124f1a9ea5eadc0a6051b612571577ad1fc540` and has local changes. Record the exact snapshot before review.
-- Scope: the test and CI coverage plan, its baseline and reuse records, guidance changes, and the full patch from base to fixed snapshot. Check required jobs, controls, negative cases, report and secret behavior, and measured no-change decisions.
-- Findings, repairs and decisions: pending.
-- Checks and skips: pending snapshot review. Earlier local measurements are in [baseline](baseline.md) and [reuse](reuse.md); they are not hosted evidence for the future snapshot.
-- Unresolved: fresh independent review and exact candidate checks. No comparative model benchmark was authorized.
+The reviewer found no material issue. The evidence supports the decision to keep the separate plan schema and graph checks and the current Markdown link checker. The diff leaves controls, tests and workflows unchanged. The orchestrator accepted the measured no-change decision and reran the step gate.
 
-The operator should provide the fixed snapshot, rules, plan, patch and evidence to a read-only reviewer without publication credentials. Record any material finding with its invariant, location, reproducible evidence, impact, smallest repair and verification. Record each review round and disposition here.
+The reviewer inspected the evidence without rerunning the timed suite, hosted jobs or host discussions. Final paired tests, demonstrated negative coverage and the exact hosted candidate are tracked by the verification step. One independent review round was sufficient.
