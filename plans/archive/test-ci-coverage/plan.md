@@ -10,8 +10,8 @@ Reduce repeated parsing, fixture construction and equivalent assertions where th
 
 Default branch `main`. These entries come from the tracked tree. Confirm branch protection, exact checks, timings and the complete local inventory in step 01.
 
-- [.github/workflows/context.yml](../../.github/workflows/context.yml) runs on pull_request, push with jobs check. Entry points include `python3 scripts/check_context.py`, `python3 scripts/plan_preflight.py --all`, `python3 scripts/secret_guard.py --tracked`, `python3 scripts/secret_guard.py --range "$BASE_SHA..$HEAD_SHA"`.
-- [.github/workflows/controls.yml](../../.github/workflows/controls.yml) runs on pull_request, push, workflow_dispatch with jobs controls.
+- [.github/workflows/context.yml](../../../.github/workflows/context.yml) runs on pull_request, push with jobs check. Entry points include `python3 scripts/check_context.py`, `python3 scripts/plan_preflight.py --all`, `python3 scripts/secret_guard.py --tracked`, `python3 scripts/secret_guard.py --range "$BASE_SHA..$HEAD_SHA"`.
+- [.github/workflows/controls.yml](../../../.github/workflows/controls.yml) runs on pull_request, push, workflow_dispatch with jobs controls.
 
 Trace the CI profile through the config, registry, check and report paths in `src/deterministic_controls/`. Count repeated TOML reads, Markdown/front matter reads and inventory subprocesses per candidate. Reuse a snapshot within a run where rules examine the same tree. Compare overlapping fixture assertions under `tests/` with real consumer fixtures.
 
