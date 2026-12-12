@@ -25,6 +25,12 @@ Create a new repository from it. Do not build products in it.
 4. **Do not push, publish or force-push** without authorization from the user. When the user says "PR it" or runs `/prit`, that is authorization to push the current branch, open a PR, merge it and delete the merged branch (see `docs/prit.md`). It does not cover other branches, force-push or a new remote.
 5. User instructions come first. If sources conflict, use this order: user, this file, the named plan, `docs/`, `memory/`, code and tests, old notes.
 
+<!-- BEGIN SHARED IMPLEMENTATION RULE -->
+## Implementation rule
+
+Before planning or changing code, confirm the need and trace the callers and data. Choose a solution in this order: existing repository code, standard library or platform features, installed dependencies, then a small complete implementation. Justify each new dependency, abstraction or option with a current requirement. Remove obsolete code when the contract permits it. Preserve security, accessibility, validation, error handling, correctness and effective tests.
+<!-- END SHARED IMPLEMENTATION RULE -->
+
 ## Directory structure
 
 Every repository has these directories. Add other directories when the project needs them.
@@ -83,3 +89,11 @@ Run `python3 scripts/build_indexes.py` after any change to a memory, a plan or a
 ## Validation
 
 Run the smallest check that proves your change. For any change to Markdown, memory, plans or scripts, run `python3 scripts/check_context.py`.
+
+## Test and CI maintenance
+
+Load and validate shared metadata once per run or isolated worker when the inputs and failure semantics match. Keep mutable files, environments and fixture state local to each test. Before adding an assertion, find its current owner and check its input, boundary and effect. When retiring an assertion, map it to a retained assertion and update links from every covered requirement and gate. Keep negative cases, independent checks and their error behavior.
+
+Run the full offline gate from the repository root with `PYTHONPATH=src`: `python3 -m unittest discover -s tests -v`, then `python3 -m deterministic_controls check --root . --profile ci --format json --report <scratch-report>`, `python3 scripts/check_context.py`, `python3 scripts/plan_preflight.py --all`, and `python3 scripts/secret_guard.py --tracked`. Use a scratch path outside the repository for the report. The pull-request workflow also runs `python3 scripts/secret_guard.py --range "$BASE_SHA..$HEAD_SHA"`. Run `scripts/release_check.sh` before a release. Preserve both required CI jobs and their workflow conditions, pins, reports and security checks.
+
+Record the exact commit and any staged, unstaged or untracked inputs for each run. A skip is not a pass: record its reason and determine whether the relevant gate requires that check. Missing, stale, failed or skipped required hosted evidence does not prove the candidate passed. Preserve the existing performance test bounds and measure the full gate when changing it.

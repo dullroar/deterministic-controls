@@ -47,6 +47,10 @@ python3 -m unittest discover -s tests -v
 bash scripts/release_check.sh
 ```
 
+## Acknowledgments
+
+Some ideas here were taken from [Ponytail](https://github.com/DietrichGebert/ponytail) with great gratitude.
+
 ## License
 
 MIT. See [LICENSE](./LICENSE).
