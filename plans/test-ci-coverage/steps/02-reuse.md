@@ -1,6 +1,6 @@
 ---
 id: 02-reuse
-status: pending
+status: done
 depends_on: [01-baseline]
 touches:
   - "plans/test-ci-coverage/records/assertions.md"
@@ -11,7 +11,7 @@ touches:
 lane: none
 gate: "test -s plans/test-ci-coverage/records/assertions.md && test -s plans/test-ci-coverage/records/reuse.md && python3 scripts/plan_preflight.py --all"
 requirements: [R2]
-evidence: ""
+evidence: "Verified unchanged check semantics and the retained assertion map. Focused negative tests and the full 381-test offline gate passed. The quantified repeat costs did not demonstrate a worthwhile, contract-preserving refactor."
 ---
 
 # Reuse metadata and consolidate equivalent assertions
