@@ -1,13 +1,13 @@
 ---
 id: 01-baseline
-status: pending
+status: done
 depends_on: []
 touches:
   - "plans/test-ci-coverage/records/baseline.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/baseline.md && python3 scripts/plan_preflight.py --all"
 requirements: [R1]
-evidence: ""
+evidence: "Verified three full local gate runs and 381 discovery IDs. Quantified schema/graph reload and local-link anchor reread costs, and kept distinct CI and repository views. Both hosted job contexts are identified. Remaining cold and expanded-subtest limits are recorded."
 ---
 
 # Measure the complete current gate
