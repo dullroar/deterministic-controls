@@ -1,6 +1,6 @@
 ---
 id: f02-declare
-status: pending
+status: blocked
 depends_on: [f01-audit]
 touches:
   - test-levels.toml
