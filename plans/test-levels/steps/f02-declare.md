@@ -1,6 +1,6 @@
 ---
 id: f02-declare
-status: pending
+status: done
 depends_on: [f01-audit]
 touches:
   - test-levels.toml
@@ -13,7 +13,7 @@ requirements: [R2]
 gate: test -s test-levels.toml && python3 tests/test_levels_parity.py && ! grep -q 'levels.regression' test-levels.toml && grep -q '^validator: ok$' plans/test-levels/records/declare.md && grep -q '^full-level: passed$' plans/test-levels/records/declare.md && grep -q '^ids-equal-to-audit: yes$' plans/test-levels/records/declare.md && grep -q '^verdict: fresh$' plans/test-levels/records/declare.md && grep -Eq '^runner-commit: [0-9a-f]{40}$' plans/test-levels/records/declare.md && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-15: the gate command of this step passed on the commit of this step; the full level passed on 8d699f67aaed with verdict fresh (records/declare.md)"
 ---
 
 # Declare the full level and check the head
@@ -48,8 +48,17 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+Agent, 2026-12-15: work done. Revision `8d699f67aaed33989d906d3d0640777abc37d406` holds `test-levels.toml`, `tests/test_levels_parity.py` and the new audit record. Commands run and results:
 
-## Resume notes
+- `audit.py ... --suite-cmd <buffered command> --runs 3`: pass, 381 IDs, equal in three runs, median 19.4 s, `report-split: no`.
+- `levels.py validate test-levels.toml`: `levels: ok`.
+- `python3 tests/test_levels_parity.py`: 7 tests, OK.
+- `checkpoint.py check ... --level full`: `CHECK PASSED` (total 20.3 s).
+- `suite_ids.py compare`: exit 0, 381 before, 388 after (7 new parity tests).
+- `evidence.py status`: `verdict fresh`.
+
+Skipped: hosted CI on the exact head (does not run here; next check: pull-request workflows). Details are in `plans/test-levels/records/declare.md`.
+
+## Old resume notes
 
 Orchestrator, 2026-12-15: the audit of `f01-audit` stopped on `report-split: yes` (377 IDs parsed, 381 in the summary). Four tests in `tests/test_performance.py` and `tests/test_translation_fail_closed.py` print timing lines to stderr inside the `unittest -v` report. Use the buffered form from "Report split" above with `PYTHONPATH=src` and `discover('tests')`. The orchestrator checked it: it gives 381 IDs, 381 pass. Run the audit again with it, replace the audit record, then declare.
