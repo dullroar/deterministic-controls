@@ -11,9 +11,9 @@ touches:
 lane: none
 requirements: [R2]
 gate: test -s test-levels.toml && python3 tests/test_levels_parity.py && ! grep -q 'levels.regression' test-levels.toml && grep -q '^validator: ok$' plans/test-levels/records/declare.md && grep -q '^full-level: passed$' plans/test-levels/records/declare.md && grep -q '^ids-equal-to-audit: yes$' plans/test-levels/records/declare.md && grep -q '^verdict: fresh$' plans/test-levels/records/declare.md && grep -Eq '^runner-commit: [0-9a-f]{40}$' plans/test-levels/records/declare.md && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-12-15: the gate command of this step passed on the commit of this step; the full level passed on 8d699f67aaed with verdict fresh (records/declare.md)"
+claimed_by: claude cli-default
+claimed_at: "2026-12-15T16:03:43Z"
+evidence: gate passed 2026-12-15 at tree c95ef771b0cf (driver-verified)
 ---
 
 # Declare the full level and check the head
