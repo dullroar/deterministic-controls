@@ -1,6 +1,6 @@
 ---
 id: f01-audit
-status: pending
+status: done
 depends_on: []
 touches:
   - plans/test-levels/records/audit.md
@@ -9,9 +9,9 @@ touches:
 lane: none
 requirements: [R1]
 gate: test -s plans/test-levels/records/audit.md && grep -Eq '^base-commit: [0-9a-f]{40}$' plans/test-levels/records/audit.md && grep -q '^ci-command: ' plans/test-levels/records/audit.md && grep -Eq '^run-3-seconds: [0-9.]+$' plans/test-levels/records/audit.md && (grep -q '^result: pass$' plans/test-levels/records/audit.md || grep -q '^report-split: yes$' plans/test-levels/records/audit.md) && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude cli-default
+claimed_at: "2026-12-15T15:57:46Z"
+evidence: gate passed 2026-12-15 at tree 67a510d5e573 (driver-verified)
 ---
 
 # Audit the base state and the test IDs
@@ -43,4 +43,7 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+- Working revision: `a517b901efa67e4e1913034be84164b9df7ba7ce` (audit base).
+- Command: `python3 -I <runner>/plans/test-scheduling/pilot/audit.py --target . --suite-cmd "PYTHONPATH=src python3 -m unittest discover -s tests -v 2>&1" --out <scratch>/audit-record.md --runner <runner>`. Result: exit 2, `report-split: yes`, median 19.3 s, `ids-equal: unknown`. The log parsed 377 tests; the summary said 381.
+- The step `f02-declare` stops on `report-split: yes`. The orchestrator decides.
+- Skipped: `--scratch` (Bash refused `mkdir` outside the worktree; the default temp directory was used). Risk: none. The context checks of CI were not part of the audit.
