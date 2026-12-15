@@ -1,0 +1,16 @@
+schema_version = 1
+
+[levels.full]
+commands = [
+  "python3 scripts/check_context.py",
+  "python3 scripts/plan_preflight.py --all",
+  "python3 scripts/secret_guard.py --tracked",
+  "PYTHONPATH=src python3 -c \"import io,sys,unittest; s=io.StringIO(); r=unittest.TextTestRunner(stream=s,verbosity=2).run(unittest.defaultTestLoader.discover('tests', pattern='test*.py')); sys.stdout.write(s.getvalue()); sys.exit(not r.wasSuccessful())\"",
+  "PYTHONPATH=src python3 -m deterministic_controls check --root . --profile ci --format json --report \"${TMPDIR:-/tmp}/controls.json\"",
+]
+timeout_minutes = 10
+ids = "unittest-verbose"
+ci_workflow = "controls.yml"
+ci_only = [
+  "python3 scripts/secret_guard.py --range \"$BASE_SHA..$HEAD_SHA\"",
+]
