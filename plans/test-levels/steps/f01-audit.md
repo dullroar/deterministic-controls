@@ -1,6 +1,6 @@
 ---
 id: f01-audit
-status: in_progress
+status: done
 depends_on: []
 touches:
   - plans/test-levels/records/audit.md
@@ -9,9 +9,9 @@ touches:
 lane: none
 requirements: [R1]
 gate: test -s plans/test-levels/records/audit.md && grep -Eq '^base-commit: [0-9a-f]{40}$' plans/test-levels/records/audit.md && grep -q '^ci-command: ' plans/test-levels/records/audit.md && grep -Eq '^run-3-seconds: [0-9.]+$' plans/test-levels/records/audit.md && (grep -q '^result: pass$' plans/test-levels/records/audit.md || grep -q '^report-split: yes$' plans/test-levels/records/audit.md) && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: "Gate parts run one by one (build_indexes --check, plan_preflight plans/test-levels, check_context, git diff --check, record greps): all passed on 2026-12-15. Record has report-split: yes."
+claimed_by: claude cli-default
+claimed_at: "2026-12-15T15:57:46Z"
+evidence: gate passed 2026-12-15 at tree 67a510d5e573 (driver-verified)
 ---
 
 # Audit the base state and the test IDs
