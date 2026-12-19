@@ -1,8 +1,8 @@
 # Ubuntu environment for this project.
 # Windows-only project? Delete this file. Add Windows Sandbox instructions to docs/ instead.
 #
-# Build: docker build -t repo-template .
-# Run:   docker run --rm -it -v "$PWD":/work repo-template
+# Build: docker build -t deterministic-controls .
+# Run:   docker run --rm -it -v "$PWD":/work deterministic-controls
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
