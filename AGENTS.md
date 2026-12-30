@@ -1,6 +1,6 @@
 # Agent contract
 
-This repository is `deterministic-controls`. It is a versioned library of deterministic checks for repositories that follow the `repo-template` layout. The same checks run in a developer shell, in a pre-commit hook and in CI.
+This repository is `deterministic-controls`. It is a versioned library of deterministic checks for repositories that follow the `repo-template` layout. The pre-commit hook runs the secret guard on staged files. See [Test and CI maintenance](#test-and-ci-maintenance) for the full gate.
 
 ## Standing rules
 
@@ -39,7 +39,9 @@ gist: "Read me when: <the situation in which an agent needs this file>"
 
 ### Generated indexes
 
-Run `python3 scripts/build_indexes.py` after any change to a memory, a plan or a script. CI runs the same script with `--check` and fails if an index is stale. Run `python3 scripts/check_context.py` to run all checks.
+Run `python3 scripts/build_indexes.py` after any change to a memory, a plan or a script.
+CI uses `context.index-freshness` to reject stale indexes.
+Run `python3 scripts/check_context.py` to check the `ci` profile locally.
 
 ## Validation
 
