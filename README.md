@@ -2,7 +2,10 @@
 
 A small, versioned library of deterministic checks for repositories that follow the `repo-template` layout.
 
-The library runs the same checks in a developer shell, in a pre-commit hook and in CI. A check never changes a file. An agent never certifies its own work: the checks run on their own and without condition.
+Run the same control profile locally and in CI to compare results. Checks
+leave the repository unchanged. The supplied pre-commit hook runs the
+secret guard on staged files. CI also checks tracked files, the commits in
+each pull request and the controls enabled for the `ci` profile.
 
 It uses only the Python standard library. It needs Python 3.11 or later.
 
